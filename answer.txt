@@ -1,0 +1,17 @@
+
+-- 4.2 Змініть декілька операторів INNER на LEFT чи RIGHT. Визначте, що відбувається з кількістю рядків. Чому? Напишіть відповідь у текстовому файлі.
+
+-- ВІДПОВІДЬ: Зміна INNER JOIN на LEFT JOIN або RIGHT JOIN може збільшити кількість рядків у результаті, але в мене нічого не змінилося, оскільки всі записи в основній таблиці мають відповідні записи в приєднаних таблицях.
+
+SELECT COUNT(*) AS total_rows
+FROM order_details AS od
+RIGHT JOIN orders AS o
+    ON od.order_id = o.id
+RIGHT JOIN products AS p
+    ON od.product_id = p.id
+LEFT JOIN shippers AS sh
+    ON o.shipper_id = sh.id
+LEFT JOIN suppliers AS sup
+    ON p.supplier_id = sup.id
+    LEFT JOIN categories AS c
+    ON p.category_id = c.id ;
